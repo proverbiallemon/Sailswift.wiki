@@ -4,7 +4,31 @@ All notable changes to Sailswift are documented here.
 
 ---
 
-## v1.0.0-beta2 (Current)
+## v1.0.1 (Current)
+
+### Security
+
+- **MD5 Verification** - Downloaded files are now verified against GameBanana checksums
+- **URL Scheme Validation** - Input parameters validated (numeric IDs, allowlist item types)
+- **Zip Slip Protection** - Archive extraction validates file paths to prevent directory traversal
+- **Path Sanitization** - Folder names use allowlist approach with unicode normalization
+
+---
+
+## v1.0.0
+
+*First stable release*
+
+### Added
+
+- **Auto-Updates** - Automatic update checking via Sparkle framework with EdDSA signing
+- **Check for Updates** - Manual update check via Sailswift menu
+- **DMG Installer** - Official DMG download in addition to ZIP
+- **Homebrew Support** - Install via `brew install --cask sailswift`
+
+---
+
+## v1.0.0-beta2
 
 ### Added
 - **Load Order Management** - Drag-and-drop reordering synced with Ship of Harkinian config
@@ -47,9 +71,7 @@ Features under consideration for future releases:
 - **Mod Profile UI** - Save and load different mod configurations
 - **Drag & Drop Install** - Drop mod files directly into Sailswift
 - **Quick Look Preview** - Preview mod contents before installing
-- **Update Checking** - Notify when new Sailswift versions are available
 - **Modpack Export/Import** - Share mod collections with others
-- **MD5 Verification** - Verify download integrity
 
 ---
 
@@ -57,5 +79,7 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
-| v1.0.0-beta2 | 2024 | Load order, downloads, 7-Zip |
-| v1.0.0-beta1 | 2024 | Initial release |
+| v1.0.1 | 2026 | Security hardening |
+| v1.0.0 | 2026 | First stable release, auto-updates |
+| v1.0.0-beta2 | 2026 | Load order, downloads, 7-Zip |
+| v1.0.0-beta1 | 2026 | Initial release |

@@ -88,12 +88,15 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 - Popover-based download UI
 - 7-Zip installation prompt
 - Mod metadata preservation
+- Auto-updates via Sparkle framework
+- MD5 verification during downloads
+- URL scheme input validation
+- Zip slip protection for archives
+- Path sanitization with allowlist
 
 ### Planned
 
 - Mod profile UI (data layer exists)
 - Drag & drop file installation
 - Quick Look preview integration
-- Update checking service
 - Modpack export/import UI
-- MD5 verification during downloads
