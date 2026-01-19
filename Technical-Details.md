@@ -62,8 +62,21 @@ Note: Double slash after `https` is intentional for URL parsing.
 | Part | Description |
 |------|-------------|
 | `fileId` | GameBanana file ID (for download URL) |
-| `itemType` | Usually "Mod" |
+| `itemType` | Mod, Sound, Skin, Texture, Model, Map, Tool, Spray, Gui, or Wip |
 | `modId` | GameBanana mod ID (for mod details) |
+
+### Item Type Handling
+
+Different item types use different API endpoints:
+- **Mod**: Uses `/Mod/{id}/Files` endpoint
+- **Other types**: Uses `/{type}/{id}?_csvProperties=_aFiles`
+
+Item types are validated against an allowlist to prevent URL injection:
+```swift
+private let validItemTypes: Set<String> = [
+    "Mod", "Sound", "Skin", "Texture", "Model", "Map", "Tool", "Spray", "Gui", "Wip"
+]
+```
 
 ### Example
 
@@ -225,16 +238,30 @@ Requires 7-Zip binary. Detection paths (in order):
 3. `/usr/local/bin/7z` or `7zz` (Homebrew Intel)
 4. `/opt/local/bin/7z` or `7zz` (MacPorts)
 
-### Missing 7-Zip Prompt
+### RAR Files
 
-When 7-Zip is missing, Sailswift prompts to install via Homebrew using AppleScript:
+Uses 7-Zip with unar fallback for RAR5 files with unsupported compression methods.
 
-```applescript
-tell application "Terminal"
-    activate
-    do script "brew install 7zip"
-end tell
-```
+**unar detection paths:**
+1. `/opt/homebrew/bin/unar` (Homebrew ARM)
+2. `/usr/local/bin/unar` (Homebrew Intel)
+3. `/opt/local/bin/unar` (MacPorts)
+
+### Missing Tool Prompts
+
+When extraction tools are missing, Sailswift shows an alert with a "Copy Command" button:
+- **7-Zip**: `brew install 7zip`
+- **unar**: `brew install unar`
+
+---
+
+## Security Measures
+
+- **MD5 Checksum Verification** - Downloads verified against GameBanana's MD5 hash
+- **Zip Slip Protection** - Extracted files validated to stay within target directory
+- **Symlink Attack Prevention** - Symlinks resolved and checked during extraction
+- **URL Path Sanitization** - Item types validated against allowlist before API calls
+- **Folder Name Sanitization** - Allowlist-based character filtering with unicode normalization
 
 ---
 
@@ -302,6 +329,7 @@ Without sandbox disabled, every file operation would require user file selection
 | Data Persistence | UserDefaults + JSON files |
 | ZIP Extraction | `/usr/bin/ditto` |
 | 7z Extraction | 7-Zip binary |
+| RAR Extraction | 7-Zip + unar fallback |
 | Config Management | JSON encoder/decoder |
 | File Operations | FileManager + FileService |
 | API Integration | GameBanana API v11 |

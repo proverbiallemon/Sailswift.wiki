@@ -6,7 +6,8 @@
 |-------------|---------|
 | **macOS** | 13.0 (Ventura) or later |
 | **Game** | [Ship of Harkinian](https://www.shipofharkinian.com/) installed |
-| **Optional** | [7-Zip](https://www.7-zip.org/) for `.7z` archives |
+| **Optional** | [7-Zip](https://www.7-zip.org/) for `.7z` and `.rar` archives |
+| **Optional** | [unar](https://theunarchiver.com/command-line) for RAR5 files |
 
 ## Download & Install
 
@@ -41,9 +42,9 @@ brew untap PocketBearDev/sailswift
 
 ### Installing 7-Zip (Optional)
 
-7-Zip is only needed if you download mods packaged as `.7z` archives. ZIP files work without any additional software.
+7-Zip is needed for `.7z` and `.rar` archives. ZIP files work without any additional software.
 
-If you try to download a `.7z` mod without 7-Zip installed, Sailswift will prompt you to install it:
+If you try to download a `.7z` or `.rar` mod without 7-Zip installed, Sailswift will prompt you to install it:
 
 ```bash
 brew install 7zip
@@ -56,6 +57,19 @@ Sailswift detects 7-Zip from these locations:
 - `/opt/homebrew/bin/7z` or `7zz` (Homebrew ARM)
 - `/usr/local/bin/7z` or `7zz` (Homebrew Intel)
 - `/opt/local/bin/7z` or `7zz` (MacPorts)
+
+### Installing unar (Optional)
+
+Some RAR5 files use compression methods that 7-Zip can't handle. In these cases, Sailswift falls back to unar:
+
+```bash
+brew install unar
+```
+
+Sailswift detects unar from these locations:
+- `/opt/homebrew/bin/unar` (Homebrew ARM)
+- `/usr/local/bin/unar` (Homebrew Intel)
+- `/opt/local/bin/unar` (MacPorts)
 
 ---
 

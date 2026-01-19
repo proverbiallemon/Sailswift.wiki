@@ -4,7 +4,21 @@ All notable changes to Sailswift are documented here.
 
 ---
 
-## v1.0.1 (Current)
+## v1.0.2 (Current)
+
+### Added
+
+- **RAR Support** - Extract `.rar` archives using 7-Zip with unar fallback for RAR5
+- **Item Type Support** - Correctly fetch files for Sound, Skin, Texture, and other GameBanana item types
+- **unar Fallback** - Automatic fallback to unar when 7-Zip can't handle RAR5 compression
+
+### Security
+
+- **Item Type Sanitization** - API item types validated against allowlist to prevent URL injection
+
+---
+
+## v1.0.1
 
 ### Security
 
@@ -79,7 +93,8 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
-| v1.0.1 | 2026 | Security hardening |
-| v1.0.0 | 2026 | First stable release, auto-updates |
-| v1.0.0-beta2 | 2026 | Load order, downloads, 7-Zip |
-| v1.0.0-beta1 | 2026 | Initial release |
+| v1.0.2 | 2026-01-19 | RAR support, item type handling |
+| v1.0.1 | 2026-01-19 | Security hardening |
+| v1.0.0 | 2026-01-19 | First stable release, auto-updates |
+| v1.0.0-beta2 | 2026-01-19 | Load order, downloads, 7-Zip |
+| v1.0.0-beta1 | 2026-01-18 | Initial release |

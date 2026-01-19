@@ -44,6 +44,7 @@ Browse, search, and download mods without leaving the app.
 |--------|---------|
 | ZIP | Built-in (uses macOS ditto) |
 | 7z | Requires 7-Zip (auto-prompt to install) |
+| RAR | Uses 7-Zip, falls back to unar for RAR5 |
 
 ## Game Integration
 
@@ -84,15 +85,16 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 - URL scheme handler with import confirmation
 - Single-window behavior
 - Game launcher with AltAssets
-- ZIP and 7z extraction with progress
+- ZIP, 7z, and RAR extraction with progress
 - Popover-based download UI
-- 7-Zip installation prompt
+- 7-Zip and unar installation prompts
 - Mod metadata preservation
 - Auto-updates via Sparkle framework
 - MD5 verification during downloads
 - URL scheme input validation
 - Zip slip protection for archives
 - Path sanitization with allowlist
+- GameBanana item type support (Mod, Sound, Skin, etc.)
 
 ### Planned
 
