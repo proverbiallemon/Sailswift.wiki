@@ -10,6 +10,26 @@
 
 ## Download & Install
 
+### Homebrew (Recommended)
+
+The easiest way to install Sailswift is via [Homebrew](https://brew.sh/):
+
+```bash
+brew tap PocketBearDev/sailswift
+brew install --cask sailswift
+```
+
+To update:
+```bash
+brew upgrade --cask sailswift
+```
+
+To uninstall:
+```bash
+brew uninstall --cask sailswift
+brew untap PocketBearDev/sailswift
+```
+
 ### From Release
 
 1. Download the latest release from the [Releases page](https://github.com/proverbiallemon/Sailswift/releases)
