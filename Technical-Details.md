@@ -191,32 +191,39 @@ class GameBananaModCache: ObservableObject {
 
 ## Download System
 
-### Progress Tracking
+### Fast Downloads
 
-Uses `URLSession.bytes()` for byte-level progress:
+Uses `URLSessionDownloadTask` with delegate callbacks for browser-equivalent speeds:
 
 ```swift
-let (bytes, response) = try await session.bytes(from: url)
-let totalBytes = response.expectedContentLength
+let delegate = DownloadDelegate()
+let session = URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
 
-for try await byte in bytes {
-    data.append(byte)
-    downloadedBytes += 1
-    // Update progress every 64KB
+delegate.onProgress = { bytesWritten, totalBytes in
+    // Update progress UI
 }
+
+delegate.onComplete = { location, error in
+    session.finishTasksAndInvalidate()  // Prevent memory leak
+    // Move file from temp location
+}
+
+let task = session.downloadTask(with: url)
+task.resume()
 ```
 
 ### Display
 
 - Format: `X.X MB / Y.Y MB`
 - Uses `ByteCountFormatter`
-- Updates every 64KB
+- Real-time progress via delegate callbacks
 
 ### UI
 
 - **Popover-based** (not sheet) - Click outside to dismiss
 - **Stacked display** - Multiple downloads in scrollable list
 - **Toggle visibility** - Toolbar download button
+- **Placeholder icons** - SF Symbols based on item type when no image available
 
 ---
 

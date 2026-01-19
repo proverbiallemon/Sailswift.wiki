@@ -34,6 +34,7 @@ Browse, search, and download mods without leaving the app.
 - **Single Window** - Links open in existing Sailswift window
 
 ### Download System
+- **Fast Downloads** - Browser-equivalent speeds using system-level optimization
 - **Progress Tracking** - Real-time display (MB downloaded / total MB)
 - **Multiple Downloads** - Download several mods simultaneously
 - **Stacked Display** - Downloads appear in a scrollable popover
@@ -67,6 +68,7 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 
 - **SwiftUI Interface** - Native look and feel
 - **Light/Dark Mode** - Follows system appearance
+- **Placeholder Icons** - Context-aware SF Symbols for mods without images
 - **Instant Startup** - No interpreter overhead
 - **Keyboard Navigation** - Full keyboard support
 - **macOS 13.0+** - Modern Swift concurrency features
@@ -95,6 +97,8 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 - Zip slip protection for archives
 - Path sanitization with allowlist
 - GameBanana item type support (Mod, Sound, Skin, etc.)
+- Fast downloads using URLSessionDownloadTask
+- Context-aware placeholder icons (SF Symbols)
 
 ### Planned
 

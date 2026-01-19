@@ -4,7 +4,21 @@ All notable changes to Sailswift are documented here.
 
 ---
 
-## v1.0.2 (Current)
+## v1.0.3 (Current)
+
+### Added
+
+- **Fast Downloads** - Browser-equivalent download speeds using URLSessionDownloadTask
+- **Placeholder Icons** - Context-aware SF Symbols for mods without images (based on item type)
+
+### Fixed
+
+- **Memory Leak** - URLSession now properly invalidated after downloads complete
+- **User-Agent Header** - Restored proper API identification
+
+---
+
+## v1.0.2
 
 ### Added
 
@@ -93,6 +107,7 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
+| v1.0.3 | 2026-01-19 | Fast downloads, placeholder icons |
 | v1.0.2 | 2026-01-19 | RAR support, item type handling |
 | v1.0.1 | 2026-01-19 | Security hardening |
 | v1.0.0 | 2026-01-19 | First stable release, auto-updates |
