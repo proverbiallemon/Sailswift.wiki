@@ -35,9 +35,9 @@ brew untap PocketBearDev/sailswift
 1. Download the latest release from the [Releases page](https://github.com/proverbiallemon/Sailswift/releases)
 2. Open the DMG or extract the ZIP
 3. Drag `Sailswift.app` to your Applications folder
-4. **First launch**: Right-click the app and select "Open" to bypass Gatekeeper
+4. **First launch**: See [Bypassing Gatekeeper](#bypassing-gatekeeper) below
 
-> **Note**: Since Sailswift isn't signed with an Apple Developer certificate, macOS will show a warning on first launch. Right-click and select "Open" to allow it.
+> **Note**: Since Sailswift isn't signed with an Apple Developer certificate, macOS will block it on first launch. This is normal for open-source apps distributed outside the App Store.
 
 ### Installing 7-Zip (Optional)
 
@@ -134,11 +134,28 @@ cd build/Release && zip -r ../../Sailswift.zip Sailswift.app
 
 ## Troubleshooting
 
-### "Sailswift can't be opened because it is from an unidentified developer"
+### Bypassing Gatekeeper
 
-This is macOS Gatekeeper protecting you from unsigned apps.
+macOS blocks apps that aren't signed with an Apple Developer certificate. Since Sailswift is open-source and distributed for free, it isn't code-signed.
 
-**Solution**: Right-click the app and select "Open", then click "Open" in the dialog.
+#### macOS Sequoia (15.0+) / Tahoe (26.0+)
+
+1. Double-click `Sailswift.app` — you'll see **"Sailswift" Not Opened**
+2. Click **Done** (not "Move to Trash")
+3. Open **System Settings** → **Privacy & Security**
+4. Scroll down to **Security**
+5. Find "Sailswift was blocked to protect your Mac"
+6. Click **Open Anyway**
+7. A confirmation dialog appears — click **Open Anyway** again
+8. Sailswift will now launch normally
+
+#### macOS Ventura (13.0) – Sonoma (14.x)
+
+1. Right-click `Sailswift.app` and select **Open**
+2. Click **Open** in the dialog that appears
+3. Sailswift will now launch normally
+
+> **Why does this happen?** Apple requires a $99/year Developer Program membership to sign apps. Many open-source projects, including Sailswift, don't pay this fee. The app is safe — you can verify by [building from source](#build-from-source) or reviewing the code on GitHub.
 
 ### Game path not detected
 
