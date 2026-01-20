@@ -4,7 +4,27 @@ All notable changes to Sailswift are documented here.
 
 ---
 
-## v1.0.3 (Current)
+## v1.0.5 (Current)
+
+### Added
+
+- **App Icon** - Custom sailboat icon with warm sunset gradient
+  - Displays in Dock, Finder, and About window
+  - Retro 16-bit style matching GameBanana integration icon
+  - 1024x1024 source in Asset Catalog, auto-scaled by Xcode
+
+---
+
+## v1.0.4
+
+### Added
+
+- **GameBanana Integration Icon** - 32x32 icon for GameBanana's 1-click mod manager feature
+  - Bundled in app Resources folder
+
+---
+
+## v1.0.3
 
 ### Added
 
@@ -107,6 +127,8 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
+| v1.0.5 | 2026-01-19 | App icon |
+| v1.0.4 | 2026-01-19 | GameBanana integration icon |
 | v1.0.3 | 2026-01-19 | Fast downloads, placeholder icons |
 | v1.0.2 | 2026-01-19 | RAR support, item type handling |
 | v1.0.1 | 2026-01-19 | Security hardening |

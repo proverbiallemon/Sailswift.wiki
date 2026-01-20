@@ -1,5 +1,9 @@
 # Welcome to Sailswift
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/proverbiallemon/Sailswift/main/docs/icon.png" alt="Sailswift Icon" width="128" height="128">
+</p>
+
 **Native macOS mod manager for [Ship of Harkinian](https://www.shipofharkinian.com/)** - built with Swift and SwiftUI.
 
 Sailswift is the actively maintained native Swift version of [Saildeck](https://github.com/proverbiallemon/Saildeck-macOS), offering better performance, a more polished UI, and faster updates.
