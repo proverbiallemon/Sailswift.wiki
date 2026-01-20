@@ -6,6 +6,7 @@
 - **Hierarchical Folders** - Organize mods in collapsible folder tree view
 - **Folder Controls** - Toggle all mods within a folder at once
 - **Delete Mods** - Remove mods via context menu or keyboard shortcuts
+- **Batch Deletion** - Command+click to multi-select, Delete key with confirmation ticker
 - **File Type Support** - Handles `.otr`, `.o2r`, `.disabled`, and `.di2abled` files
 
 ## Load Order Management
@@ -17,6 +18,52 @@ Ship of Harkinian loads mods in a specific order, where later mods override earl
 - **Up/Down Buttons** - Fine-tune order with precision controls
 - **Real-Time Sync** - Changes automatically save to SoH config
 - **Collapsible UI** - Expand/collapse the Load Order section
+
+## Mod Profiles
+
+Save and restore different mod configurations for different play styles.
+
+- **Save Profiles** - Capture current mod states and load order
+- **Load Profiles** - Restore exact configuration with one click
+- **Auto-Download** - Missing mods are automatically downloaded from GameBanana
+- **Progress Tracking** - Visual placeholders show download progress in mod list
+- **GameBanana Integration** - Profiles store mod IDs for seamless downloads
+- **Rename/Delete** - Manage profiles with context menu options
+
+## Modpack Sharing
+
+Share your mod collection with others via `.sailswiftpack` files.
+
+### Export
+- **Full Configuration** - Includes all mods, load order, and enabled states
+- **GameBanana References** - Stores mod IDs for automatic downloads
+- **Metadata** - Add pack name, author, and description
+- **Compatibility Check** - Warns about mods without GameBanana IDs
+
+### Import
+- **Auto-Download** - Downloads available mods from GameBanana
+- **Skip Existing** - Mods already installed are skipped
+- **Progress Display** - Real-time download status
+- **Manual Install List** - Shows mods that need manual installation
+
+## Mod Update Checker
+
+Check if installed mods have updates available on GameBanana.
+
+- **Automatic Detection** - Compares download date with GameBanana's update timestamp
+- **Visual Indicators** - Orange "Update" badge on folders with available updates
+- **Status Display** - Shows number of updates found after checking
+- **Per-Mod Tracking** - Uses `.sailswift.json` metadata for accurate comparison
+
+## Notification System
+
+Non-intrusive notification ticker for status updates.
+
+- **Scrolling Ticker** - Messages scroll like a news ticker above the mods section
+- **Notification History** - Click ticker to see all notifications in a popover
+- **Download Notifications** - Completed downloads appear in ticker instead of popups
+- **Dismissal Options** - Clear individual notifications or "Clear All"
+- **Confirmation Ticker** - Red ticker for destructive actions (batch delete)
 
 ## GameBanana Integration
 
@@ -80,8 +127,13 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 ### Implemented
 
 - Core mod management (enable/disable/delete)
+- Batch deletion with multi-select and confirmation
 - Hierarchical folder tree view
 - Load order management with drag-and-drop
+- Mod profiles (save/load configurations)
+- Modpack export/import (.sailswiftpack files)
+- Mod update checker
+- Notification ticker system
 - GameBanana API integration
 - Mod cache with local filtering
 - URL scheme handler with import confirmation
@@ -102,7 +154,5 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 
 ### Planned
 
-- Mod profile UI (data layer exists)
 - Drag & drop file installation
 - Quick Look preview integration
-- Modpack export/import UI

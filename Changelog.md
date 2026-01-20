@@ -4,7 +4,56 @@ All notable changes to Sailswift are documented here.
 
 ---
 
-## v1.0.5 (Current)
+## v1.1.1 (Current)
+
+*Major feature release*
+
+### Added
+
+- **Mod Profiles** - Save and load different mod configurations
+  - Save current mod states and load order as named profiles
+  - Load profiles to restore exact configuration
+  - Auto-download missing mods from GameBanana when loading profiles
+  - Visual download progress with placeholders in mod list
+  - GameBanana ID tracking for seamless downloads
+
+- **Modpack Export/Import** - Share mod collections with others
+  - Export all mods to `.sailswiftpack` file format
+  - Includes load order, enabled states, and GameBanana references
+  - Import modpacks and auto-download available mods
+  - Warns about mods without GameBanana IDs (manual install required)
+
+- **Mod Update Checker** - Check installed mods for GameBanana updates
+  - Compares download timestamp with GameBanana's last update date
+  - Visual "Update" badge on folders with available updates
+  - Status message shows number of updates found
+
+- **Notification Ticker** - Non-intrusive notification system
+  - Scrolling ticker bar above the mods section
+  - Cycles through notifications automatically
+  - Click to open popover with full notification history
+  - Individual dismissal or "Clear All" option
+  - Download completions now appear here instead of popup dialogs
+
+- **Batch Deletion** - Delete multiple mod folders at once
+  - Command+click to multi-select folders
+  - Press Delete key to initiate batch deletion
+  - Red confirmation ticker for destructive actions
+  - Click ticker to confirm in popover dialog
+  - Selected folders visually gray out pending confirmation
+
+### Improved
+
+- **Download UX** - Completed downloads auto-remove from popover after 1.5 seconds
+- **About View** - Added Acknowledgments section (Sparkle, Marquee libraries)
+
+### Dependencies
+
+- Added [Marquee](https://github.com/SwiftUIKit/Marquee) library for smooth scrolling text
+
+---
+
+## v1.0.5
 
 ### Added
 
@@ -116,10 +165,8 @@ All notable changes to Sailswift are documented here.
 
 Features under consideration for future releases:
 
-- **Mod Profile UI** - Save and load different mod configurations
 - **Drag & Drop Install** - Drop mod files directly into Sailswift
 - **Quick Look Preview** - Preview mod contents before installing
-- **Modpack Export/Import** - Share mod collections with others
 
 ---
 
@@ -127,6 +174,7 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
+| v1.1.1 | 2026-01-20 | Mod profiles, modpacks, update checker, notification ticker, batch deletion |
 | v1.0.5 | 2026-01-19 | App icon |
 | v1.0.4 | 2026-01-19 | GameBanana integration icon |
 | v1.0.3 | 2026-01-19 | Fast downloads, placeholder icons |

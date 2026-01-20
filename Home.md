@@ -24,11 +24,13 @@ Sailswift is the actively maintained native Swift version of [Saildeck](https://
 
 ## Highlights
 
-- **Instant startup** - Native Swift, no interpreter overhead
-- **GameBanana integration** - Browse and download mods directly in-app
+- **Mod Profiles** - Save and load different mod configurations with auto-download
+- **Modpack Sharing** - Export/import `.sailswiftpack` files to share with others
+- **Update Checker** - Check installed mods for GameBanana updates
+- **GameBanana integration** - Browse, search, and download mods directly in-app
 - **One-click install** - `shipofharkinian://` URL scheme for seamless mod installation
 - **Load order management** - Drag-and-drop reordering synced with SoH config
-- **Multiple downloads** - Download several mods simultaneously with progress tracking
+- **Native performance** - Swift and SwiftUI for instant startup
 
 ---
 
@@ -36,7 +38,8 @@ Sailswift is the actively maintained native Swift version of [Saildeck](https://
 
 - macOS 13.0 (Ventura) or later
 - [Ship of Harkinian](https://www.shipofharkinian.com/) installed
-- Optional: [7-Zip](https://www.7-zip.org/) for `.7z` archives (`brew install 7zip`)
+- Optional: [7-Zip](https://www.7-zip.org/) for `.7z` and `.rar` archives (`brew install 7zip`)
+- Optional: [unar](https://theunarchiver.com/command-line) for RAR5 files (`brew install unar`)
 
 ---
 
