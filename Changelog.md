@@ -25,7 +25,7 @@ All notable changes to Sailswift are documented here.
 
 - **Mod Update Checker** - Check installed mods for GameBanana updates
   - Compares download timestamp with GameBanana's last update date
-  - Visual "Update" badge on folders with available updates
+  - Visual "Update" badge on folders with updates
   - Status message shows number of updates found
 
 - **Notification Ticker** - Non-intrusive notification system
@@ -42,9 +42,40 @@ All notable changes to Sailswift are documented here.
   - Click ticker to confirm in popover dialog
   - Selected folders visually gray out pending confirmation
 
+- **Separate Download Systems** - Independent UI for different download contexts
+  - Profile downloads: Show as placeholders in left sidebar mod list
+  - Browse downloads: Show in right popover, stay until manually cleared
+  - Each system has its own progress tracking and dismissal behavior
+
+- **Dynamic Category Filtering** - Enhanced category filtering in Browse tab
+  - Categories now extracted dynamically from cached mods
+  - Shows mod count per category (e.g., "UI (45)")
+  - Sorted by popularity, then alphabetically
+
+- **Additional Sort Options** - Two new sorting methods added
+  - Most Views: Sort by view count
+  - Most Liked: Sort by community likes
+
+- **Archived Files Display** - Better handling of archived mod files
+  - Archived files shown separately in download file picker
+  - Visual distinction between current and archived versions
+
+### Fixed
+
+- **Profile: Mods not disabled** - Mods downloaded after profile creation now properly disable when applying
+- **Profile: Per-folder saving** - Now saves all mods individually instead of one per folder
+- **Profile: stableId collision** - .otr and .o2r files with same name no longer collide
+- **Profile: Duplicate downloads** - Multiple mods sharing same GameBanana ID now only download once
+- **Modpack: Duplicate downloads** - Same fix applied to modpack imports
+- **Folder toggle: Load order** - Toggling folders now correctly updates load order
+- **Folder toggle: Path matching** - Fixed to properly match nested folders
+- **Load order: Pipe character** - Mod names containing `|` now sanitized to prevent corruption
+- **Load order: Empty parsing** - Empty load order no longer returns `[""]`
+
 ### Improved
 
-- **Download UX** - Completed downloads auto-remove from popover after 1.5 seconds
+- **Download Performance** - Throttled progress updates to reduce UI lag with many downloads
+- **Browse Download Popover** - Downloads stay visible until manually cleared with X button
 - **About View** - Added Acknowledgments section (Sparkle, Marquee libraries)
 
 ### Dependencies
@@ -174,7 +205,7 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
-| v1.1.1 | 2026-01-20 | Mod profiles, modpacks, update checker, notification ticker, batch deletion |
+| v1.1.1 | 2026-01-20 | Mod profiles, modpacks, update checker, notification ticker, batch deletion, dynamic categories, bug fixes |
 | v1.0.5 | 2026-01-19 | App icon |
 | v1.0.4 | 2026-01-19 | GameBanana integration icon |
 | v1.0.3 | 2026-01-19 | Fast downloads, placeholder icons |

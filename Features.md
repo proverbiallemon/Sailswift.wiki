@@ -71,8 +71,12 @@ Browse, search, and download mods without leaving the app.
 
 ### In-App Browser
 - **Mod Cache** - Pre-loads all mods for instant local filtering
-- **Search & Filter** - Find mods by name or author
+- **Search & Filter** - Fuzzy search by name or author
+- **Category Filtering** - Dynamic categories with counts (e.g., "UI (45)")
+- **Sort Options** - Newest, Updated, Most Views, Most Liked
+- **Embedded WebView** - Click mods to view GameBanana page in-app
 - **Mod Details** - View thumbnails, descriptions, and file options
+- **Archived Files** - Shows archived versions separately in file picker
 - **Download Files** - Select specific files from multi-file mods
 
 ### One-Click Install
@@ -84,7 +88,8 @@ Browse, search, and download mods without leaving the app.
 - **Fast Downloads** - Browser-equivalent speeds using system-level optimization
 - **Progress Tracking** - Real-time display (MB downloaded / total MB)
 - **Multiple Downloads** - Download several mods simultaneously
-- **Stacked Display** - Downloads appear in a scrollable popover
+- **Separate Contexts** - Profile downloads show in sidebar, Browse downloads in popover
+- **Persistent Popover** - Browse downloads stay visible until manually cleared
 - **Background Downloads** - Click outside popover without canceling
 
 ### Archive Support
@@ -132,15 +137,16 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 - Load order management with drag-and-drop
 - Mod profiles (save/load configurations)
 - Modpack export/import (.sailswiftpack files)
-- Mod update checker
+- Mod update checker with shimmering badges
 - Notification ticker system
 - GameBanana API integration
 - Mod cache with local filtering
+- Dynamic category filtering with counts
 - URL scheme handler with import confirmation
 - Single-window behavior
 - Game launcher with AltAssets
 - ZIP, 7z, and RAR extraction with progress
-- Popover-based download UI
+- Separate download UIs (sidebar placeholders vs popover)
 - 7-Zip and unar installation prompts
 - Mod metadata preservation
 - Auto-updates via Sparkle framework
