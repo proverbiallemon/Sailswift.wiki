@@ -4,7 +4,101 @@ All notable changes to Sailswift are documented here.
 
 ---
 
-## v1.1.1 (Current)
+## v1.1.4 (Current)
+
+*Mod updates, pixel UI, and download fixes*
+
+### Added
+
+- **Mod Update Action** - Actually update mods that have the orange "Update" badge
+  - Click the Update badge directly to trigger a re-download into the same folder
+  - Right-click any folder for context menu with "Update Mod" and "Show in Finder"
+  - Old mod files are removed and replaced with new version
+  - Notification appears in ticker on successful update
+
+- **Folder Context Menu** - Right-click folder rows for quick actions
+  - "Update Mod" (only shown when update is available)
+  - "Show in Finder" (always available)
+
+- **Pixel Art UI** - Retro pixel icons for action bar buttons and pixel boat branding
+  - Custom SVG pixel icons for all action bar buttons
+  - PressStart2P font for retro text elements
+  - Pixel boat view matching the website icon
+  - AccentColor asset for consistent theming
+
+### Fixed
+
+- **Re-download Duplicates** - Re-downloading a mod that already has a folder no longer creates files with `_1` suffix; old mod files are replaced cleanly
+- **Browse Thumbnail Sizing** - Mod cards in browse mode no longer stretch when images have extreme aspect ratios (e.g., health bars, UI textures)
+- **Download Speed** - Downloads now match browser speeds (fixed CDN throttling from custom User-Agent)
+
+---
+
+## v1.1.3
+
+*Icon update*
+
+### Changed
+
+- **App Icon** - Updated to pixel boat icon matching the website
+
+---
+
+## v1.1.2
+
+### Added
+
+- **Action Bar** - New bottom toolbar in mod list with quick access buttons
+  - Multi-select toggle button to enter/exit selection mode
+  - Toggle button for enabling/disabling selected mod/folder
+  - Delete button for removing selected items
+  - Open Mods Folder button to reveal mods directory in Finder
+  - Refresh button to reload mod list
+  - Selection count display when items are selected
+
+- **Multi-Select Mode Toggle** - Enter selection mode without holding Command
+  - Click checkmark button in action bar to toggle mode
+  - Command+click still works (implicitly enters mode)
+  - Enable/disable buttons disabled while in multi-select mode
+  - Selection checkboxes appear on folder rows
+  - Auto-exits mode after deletion or cancellation
+
+- **Modpack to Profile Conversion** - Create profile from imported modpack
+  - After importing a modpack, notification prompts to save as profile
+  - Click notification ticker to see confirmation dialog
+  - Creates profile with modpack name and current mod configuration
+
+- **Load Order Auto-Sync** - All enabled mods now automatically appear in load order
+  - On startup, enabled mods missing from load order are added
+  - Stale entries (disabled/deleted mods) are automatically removed
+  - Ensures load order numbers display consistently for all enabled mods
+
+### Fixed
+
+- **Click Registration** - Fixed folders not responding to clicks consistently
+  - Removed empty tap gesture handler that was consuming click events
+  - Selection checkbox now a proper button for reliable interaction
+
+- **Modpack Per-File States** - Individual mod file states now preserved in modpacks
+  - Previously only saved one state per folder, losing individual file states
+  - Now stores `modStates` dictionary mapping each file's stableId to enabled state
+  - Import applies individual states after downloading
+
+- **Modpack Export Count** - Fixed misleading "mods without GameBanana IDs" warning
+  - Now counts unique folders instead of individual files
+  - Display shows "Mod folders to include" for clarity
+
+- **Load Order Numbers** - Fixed inconsistent display of load order position
+  - Previously only showed for mods toggled through Sailswift
+  - Now all enabled mods show their load order number in the mod list
+
+### Removed
+
+- **Toolbar Buttons** - Removed Toggle, Delete, Refresh, and Open Mods Folder buttons from main toolbar (now in action bar)
+
+---
+
+## v1.1.1
 
 *Major feature release*
 
@@ -205,6 +299,9 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
+| v1.1.4 | 2026-01-24 | Mod update action, pixel UI, re-download fix, thumbnail fix, download speed fix |
+| v1.1.3 | 2026-01-23 | Pixel boat app icon |
+| v1.1.2 | 2026-01-21 | Action bar, multi-select mode toggle, modpack-to-profile, click fix |
 | v1.1.1 | 2026-01-20 | Mod profiles, modpacks, update checker, notification ticker, batch deletion, dynamic categories, bug fixes |
 | v1.0.5 | 2026-01-19 | App icon |
 | v1.0.4 | 2026-01-19 | GameBanana integration icon |
