@@ -38,9 +38,9 @@ brew untap PocketBearDev/sailswift
 1. Download the latest release from the [Releases page](https://github.com/proverbiallemon/Sailswift/releases)
 2. Open the DMG or extract the ZIP
 3. Drag `Sailswift.app` to your Applications folder
-4. **First launch**: See [Bypassing Gatekeeper](#bypassing-gatekeeper) below
+4. **First launch**: Just double-click - it opens like any other app
 
-> **Note**: Since Sailswift isn't signed with an Apple Developer certificate, macOS will block it on first launch. This is normal for open-source apps distributed outside the App Store.
+> **Note**: As of v1.1.5, Sailswift is signed with an Apple Developer ID and notarized by Apple, so there are no Gatekeeper warnings. If you're installing v1.1.4 or older, see [Bypassing Gatekeeper](#bypassing-gatekeeper) below.
 
 ### Installing 7-Zip (Optional)
 
@@ -152,7 +152,9 @@ cd build/Release && zip -r ../../Sailswift.zip Sailswift.app
 
 ### Bypassing Gatekeeper
 
-macOS blocks apps that aren't signed with an Apple Developer certificate. Since Sailswift is open-source and distributed for free, it isn't code-signed.
+> **Only needed for v1.1.4 and older.** Releases from v1.1.5 onward are signed and notarized and open without any warnings.
+
+Older Sailswift versions weren't signed with an Apple Developer certificate, so macOS blocks them on first launch.
 
 #### macOS Sequoia (15.0+) / Tahoe (26.0+)
 

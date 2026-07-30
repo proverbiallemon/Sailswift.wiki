@@ -4,7 +4,37 @@ All notable changes to Sailswift are documented here.
 
 ---
 
-## v1.1.4 (Current)
+## v1.1.5 (Current)
+
+*Signed, notarized, and settings-safe*
+
+### Important Fix
+
+- **Game Settings Preservation** - Sailswift no longer resets your Ship of Harkinian settings
+  - Earlier versions unintentionally wiped everything but mod settings from `shipofharkinian.json` (controller bindings, enhancements, randomizer options, window/audio settings) whenever a mod was toggled, reordered, or deleted
+  - Config writes now touch only the two mod-related keys and preserve everything else
+  - You'll need to reconfigure your SoH settings once; they'll stick from now on
+
+### Added
+
+- **Signed & Notarized** - Releases carry an Apple Developer ID signature and Apple notarization; no Gatekeeper warnings or right-click-to-open
+- **Partial Catalog Indicator** - Browse retries failed GameBanana pages and shows "Partial results" instead of silently displaying an incomplete list
+
+### Fixed
+
+- **Load Order Duplicates** - Duplicate entries (from `.otr`/`.o2r` siblings sharing a name) are cleaned up automatically and position numbers are correct
+- **Honest Update Results** - Failed mod updates no longer report success or clear the update badge
+- **Modpack Import Counts** - "N installed" now reflects what actually landed on disk
+- **One-Click Install Coverage** - `shipofharkinian://` links now work for Texture, Model, Map, Spray, and Gui items
+- **Memory Use** - Checksum verification streams large downloads instead of loading them into memory
+
+### Security
+
+- **Pre-Extraction Validation** - Archive entries are checked for unsafe paths (traversal, absolute paths) before anything is written to disk
+
+---
+
+## v1.1.4
 
 *Mod updates, pixel UI, and download fixes*
 
