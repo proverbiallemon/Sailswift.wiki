@@ -16,9 +16,11 @@
 The easiest way to install Sailswift is via [Homebrew](https://brew.sh/):
 
 ```bash
-brew tap PocketBearDev/sailswift
-brew install --cask sailswift
+brew trust --cask pocketbeardev/sailswift/sailswift
+brew install --cask pocketbeardev/sailswift/sailswift
 ```
+
+> **Note**: Homebrew 6.0+ requires third-party casks to be trusted before installing. The `brew trust` line approves just the Sailswift cask. On Homebrew 5 or earlier, use `brew tap PocketBearDev/sailswift && brew install --cask sailswift` instead.
 
 To update:
 ```bash
