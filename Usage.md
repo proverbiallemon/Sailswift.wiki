@@ -24,7 +24,40 @@ The main view shows all mods in your mods directory:
 
 - **Right-click** a mod and select "Delete"
 - Or select a mod and press **Delete** key
+- Or click the **trash icon** in the action bar
 - Confirmation dialog prevents accidental deletion
+
+---
+
+## Action Bar
+
+The action bar sits at the bottom of the mod list, providing quick access to common operations.
+
+| Button | Icon | Function |
+|--------|------|----------|
+| Multi-select | ○ / ● | Toggle multi-select mode on/off |
+| Toggle | ⏻ | Enable/disable selected mod/folder |
+| Delete | 🗑 | Delete selected item(s) |
+| Refresh | ↻ | Reload mod list |
+
+### Multi-Select Mode
+
+Multi-select mode allows you to select multiple folders for batch operations without holding Command.
+
+**Entering Multi-Select Mode:**
+- Click the **checkmark circle** button in the action bar
+- Or **Command+click** any folder (automatically enters mode)
+
+**While in Multi-Select Mode:**
+- Selection checkboxes appear on folder rows
+- Enable/disable buttons are **grayed out** (can't toggle mods while selecting)
+- Click checkboxes to select/deselect folders
+- Selection count appears in the action bar
+
+**Exiting Multi-Select Mode:**
+- Click the multi-select toggle button again
+- Delete selected items (auto-exits after deletion)
+- Cancel a pending deletion
 
 ---
 
@@ -193,4 +226,5 @@ Access via **Cmd+,** or the menu bar.
 - **Organize with folders** - Create subfolders in the mods directory to group related mods
 - **Load order matters** - Put your most important mods at the end (highest priority)
 - **Use the URL scheme** - Install the [GameBanana integration](https://gamebanana.com/) for one-click downloads
-- **Multiple profiles** (coming soon) - Save different mod configurations for different playthroughs
+- **Use profiles** - Save different mod configurations for different playthroughs
+- **Use multi-select mode** - Toggle it on to select multiple folders without holding Command

@@ -7,6 +7,8 @@
 - **Folder Controls** - Toggle all mods within a folder at once
 - **Delete Mods** - Remove mods via context menu or keyboard shortcuts
 - **Batch Deletion** - Command+click to multi-select, Delete key with confirmation ticker
+- **Action Bar** - Quick access buttons for toggle, delete, multi-select, open folder, and refresh
+- **Multi-Select Mode** - Toggle button to enter selection mode without holding Command
 - **File Type Support** - Handles `.otr`, `.o2r`, `.disabled`, and `.di2abled` files
 
 ## Load Order Management
@@ -14,6 +16,8 @@
 Ship of Harkinian loads mods in a specific order, where later mods override earlier ones.
 
 - **Visual Ordering** - See all enabled mods in their current priority
+- **Inline Numbers** - Each enabled mod shows its load order position in the mod list
+- **Auto-Sync** - Enabled mods are automatically added to load order on startup
 - **Drag-and-Drop** - Reorder mods by dragging them
 - **Up/Down Buttons** - Fine-tune order with precision controls
 - **Real-Time Sync** - Changes automatically save to SoH config
@@ -36,15 +40,17 @@ Share your mod collection with others via `.sailswiftpack` files.
 
 ### Export
 - **Full Configuration** - Includes all mods, load order, and enabled states
+- **Per-File States** - Preserves individual file enabled/disabled states within folders
 - **GameBanana References** - Stores mod IDs for automatic downloads
 - **Metadata** - Add pack name, author, and description
-- **Compatibility Check** - Warns about mods without GameBanana IDs
+- **Compatibility Check** - Warns about folders without GameBanana IDs
 
 ### Import
 - **Auto-Download** - Downloads available mods from GameBanana
 - **Skip Existing** - Mods already installed are skipped
 - **Progress Display** - Real-time download status
 - **Manual Install List** - Shows mods that need manual installation
+- **Save as Profile** - Option to create a profile from imported modpack
 
 ## Mod Update Checker
 
@@ -132,6 +138,7 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 ### Implemented
 
 - Core mod management (enable/disable/delete)
+- Action bar with multi-select toggle, toggle, delete, and refresh buttons
 - Batch deletion with multi-select and confirmation
 - Hierarchical folder tree view
 - Load order management with drag-and-drop
