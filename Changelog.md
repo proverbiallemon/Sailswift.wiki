@@ -25,7 +25,7 @@ All notable changes to Sailswift are documented here.
 - **Load Order Duplicates** - Duplicate entries (from `.otr`/`.o2r` siblings sharing a name) are cleaned up automatically and position numbers are correct
 - **Honest Update Results** - Failed mod updates no longer report success or clear the update badge
 - **Modpack Import Counts** - "N installed" now reflects what actually landed on disk
-- **One-Click Install Coverage** - `shipofharkinian://` links now work for Texture, Model, Map, Spray, and Gui items
+- **One-Click Install Coverage** - `shipofharkinian://` links now work for Texture, Model, Map, Spray, and Gui items, bringing supported types to all ten
 - **Memory Use** - Checksum verification streams large downloads instead of loading them into memory
 
 ### Security
@@ -247,7 +247,7 @@ All notable changes to Sailswift are documented here.
 ### Added
 
 - **RAR Support** - Extract `.rar` archives using 7-Zip with unar fallback for RAR5
-- **Item Type Support** - Correctly fetch files for Sound, Skin, Texture, and other GameBanana item types
+- **Item Type Support** - Correctly fetch files for Sound, Skin, Texture, and other GameBanana item types via the API (one-click URL installs for Texture/Model/Map/Spray/Gui remained blocked until v1.1.5)
 - **unar Fallback** - Automatic fallback to unar when 7-Zip can't handle RAR5 compression
 
 ### Security
@@ -276,7 +276,7 @@ All notable changes to Sailswift are documented here.
 - **Auto-Updates** - Automatic update checking via Sparkle framework with EdDSA signing
 - **Check for Updates** - Manual update check via Sailswift menu
 - **DMG Installer** - Official DMG download in addition to ZIP
-- **Homebrew Support** - Install via `brew install --cask sailswift`
+- **Homebrew Support** - Install via `brew install --cask sailswift` (see the Installation page for the current Homebrew 6 command)
 
 ---
 
@@ -329,6 +329,7 @@ Features under consideration for future releases:
 
 | Version | Date | Notes |
 |---------|------|-------|
+| v1.1.5 | 2026-07-30 | Signed & notarized, SoH settings preservation, load order dedupe, one-click install coverage, partial catalog indicator, pre-extraction archive validation |
 | v1.1.4 | 2026-01-24 | Mod update action, pixel UI, re-download fix, thumbnail fix, download speed fix |
 | v1.1.3 | 2026-01-23 | Pixel boat app icon |
 | v1.1.2 | 2026-01-21 | Action bar, multi-select mode toggle, modpack-to-profile, click fix |

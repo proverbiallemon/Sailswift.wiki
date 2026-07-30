@@ -52,12 +52,16 @@ Share your mod collection with others via `.sailswiftpack` files.
 - **Manual Install List** - Shows mods that need manual installation
 - **Save as Profile** - Option to create a profile from imported modpack
 
-## Mod Update Checker
+## Mod Updates
 
-Check if installed mods have updates available on GameBanana.
+Check if installed mods have updates available on GameBanana, then install them in place.
 
 - **Automatic Detection** - Compares download date with GameBanana's update timestamp
-- **Visual Indicators** - Orange "Update" badge on folders with available updates
+- **Visual Indicators** - Orange "Update" badge with a repeating shimmer on folders with available updates
+- **One-Click Update** - Click the badge to re-download the mod in place
+- **Context Menu** - Right-click a folder for "Update Mod" and "Show in Finder"
+- **Clean Replacement** - Old mod files are removed before the new version is extracted
+- **Honest Results** - Failed updates report the failure and keep the badge (v1.1.5)
 - **Status Display** - Shows number of updates found after checking
 - **Per-Mod Tracking** - Uses `.sailswift.json` metadata for accurate comparison
 
@@ -84,9 +88,11 @@ Browse, search, and download mods without leaving the app.
 - **Mod Details** - View thumbnails, descriptions, and file options
 - **Archived Files** - Shows archived versions separately in file picker
 - **Download Files** - Select specific files from multi-file mods
+- **Resilient Loading** - Failed catalog pages retry up to 3 times; if a page still fails you get a "Partial results (N mods)" indicator instead of a silently short list
 
 ### One-Click Install
 - **URL Scheme** - `shipofharkinian://` protocol for seamless installation
+- **All Item Types** - Mod, Sound, Skin, Texture, Model, Map, Tool, Spray, Gui, and Wip
 - **Import Confirmation** - Preview mod details before downloading
 - **Single Window** - Links open in existing Sailswift window
 
@@ -128,8 +134,14 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 - **Light/Dark Mode** - Follows system appearance
 - **Placeholder Icons** - Context-aware SF Symbols for mods without images
 - **Instant Startup** - No interpreter overhead
-- **Keyboard Navigation** - Full keyboard support
+- **Keyboard Shortcuts** - Delete key removes the selection; Cmd+, opens Settings; Return/Esc confirm or cancel dialogs
 - **macOS 13.0+** - Modern Swift concurrency features
+
+## Distribution
+
+- **Developer ID Signed** - Releases are signed with an Apple Developer ID (PBWeb LLC)
+- **Notarized** - Notarized and stapled by Apple, so there are no Gatekeeper warnings
+- **Secure Auto-Updates** - Sparkle updates are EdDSA-signed
 
 ---
 
@@ -138,7 +150,7 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 ### Implemented
 
 - Core mod management (enable/disable/delete)
-- Action bar with multi-select toggle, toggle, delete, and refresh buttons
+- Action bar with multi-select toggle, toggle, delete, open mods folder, and refresh buttons
 - Batch deletion with multi-select and confirmation
 - Hierarchical folder tree view
 - Load order management with drag-and-drop
@@ -157,13 +169,23 @@ This ensures the "View on GameBanana" feature works even when folder names don't
 - 7-Zip and unar installation prompts
 - Mod metadata preservation
 - Auto-updates via Sparkle framework
-- MD5 verification during downloads
+- MD5 verification during downloads (streamed in 1 MB chunks, no memory spike on multi-GB archives)
 - URL scheme input validation
-- Zip slip protection for archives
+- Zip slip protection for archives (archive listing validated before extraction, plus a post-extraction symlink check)
 - Path sanitization with allowlist
-- GameBanana item type support (Mod, Sound, Skin, etc.)
+- GameBanana item type support (all ten: Mod, Sound, Skin, Texture, Model, Map, Tool, Spray, Gui, Wip)
 - Fast downloads using URLSessionDownloadTask
 - Context-aware placeholder icons (SF Symbols)
+- Developer ID signing + notarization (v1.1.5)
+- SoH settings preservation (only mod keys are ever written, v1.1.5)
+- Pre-extraction archive validation
+- Load-order dedupe on load
+- Partial-catalog indicator
+- Pixel-art UI
+- Folder context menu
+- Modpack-to-profile conversion
+- Per-file modpack state preservation
+- Unit test suite
 
 ### Planned
 

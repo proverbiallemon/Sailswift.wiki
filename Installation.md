@@ -24,13 +24,13 @@ brew install --cask pocketbeardev/sailswift/sailswift
 
 To update:
 ```bash
-brew upgrade --cask sailswift
+brew upgrade --cask pocketbeardev/sailswift/sailswift
 ```
 
 To uninstall:
 ```bash
-brew uninstall --cask sailswift
-brew untap PocketBearDev/sailswift
+brew uninstall --cask pocketbeardev/sailswift/sailswift
+brew untap PocketBearDev/sailswift  # only if you tapped manually on Homebrew 5 or earlier
 ```
 
 ### From Release
@@ -93,7 +93,7 @@ Sailswift uses the standard SoH mods directory:
 ~/Library/Application Support/com.shipofharkinian.soh/mods/
 ```
 
-This is created automatically when you first run Ship of Harkinian.
+This is created automatically when you first run Ship of Harkinian. The current path is shown under Settings → General → Mods Folder, and the "Open Mods Folder" quick action there reveals it in Finder.
 
 ### 3. Test with a Mod
 
@@ -173,7 +173,7 @@ Older Sailswift versions weren't signed with an Apple Developer certificate, so 
 2. Click **Open** in the dialog that appears
 3. Sailswift will now launch normally
 
-> **Why does this happen?** Apple requires a $99/year Developer Program membership to sign apps. Many open-source projects, including Sailswift, don't pay this fee. The app is safe — you can verify by [building from source](#build-from-source) or reviewing the code on GitHub.
+> **Why did this happen?** Signing requires a paid Apple Developer Program membership, which Sailswift didn't have until v1.1.5. Releases from v1.1.5 onward are signed with a Developer ID (PBWeb LLC) and notarized by Apple, so this section no longer applies to current versions.
 
 ### Game path not detected
 
@@ -187,4 +187,4 @@ Older Sailswift versions weren't signed with an Apple Developer certificate, so 
 
 Sailswift requires access to `~/Library/Application Support/`. This should work automatically since the App Sandbox is disabled.
 
-If issues persist, check System Preferences > Privacy & Security > Files and Folders.
+If issues persist, check System Settings > Privacy & Security > Files and Folders.

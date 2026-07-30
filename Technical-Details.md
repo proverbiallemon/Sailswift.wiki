@@ -121,6 +121,8 @@ Ship of Harkinian stores enabled mods in `shipofharkinian.json`:
 - **Sync** - `GameConfigService.get/setModLoadOrder()` reads/writes this value
 - **State tracking** - `AppState.modLoadOrder` as `[String]`
 
+Sailswift only ever mutates `CVars.gSettings.AltAssets` and `CVars.gSettings.EnabledMods`. `GameConfigService` reads the whole JSON with `JSONSerialization`, mutates just those keys, and writes everything else back untouched - controller bindings, enhancements, randomizer options, and all other SoH settings survive every write. Before v1.1.5 a typed Codable model silently dropped unknown keys, which is why older versions wiped SoH settings.
+
 ### Operations
 
 | Action | Effect on Load Order |
@@ -129,6 +131,7 @@ Ship of Harkinian stores enabled mods in `shipofharkinian.json`:
 | Disable mod | Removed from list |
 | Delete mod | Removed from list |
 | Reorder | List updated in place |
+| Load app / refresh | Duplicates removed, missing enabled mods appended, stale entries dropped |
 
 ---
 
@@ -181,9 +184,11 @@ class GameBananaModCache: ObservableObject {
 }
 ```
 
+Each page request is retried up to 3 attempts with linear backoff (0.5s, then 1.0s). If a page still fails after all attempts, `loadedPartially` is set and the Browse UI shows a "Partial results" indicator instead of a silently short list.
+
 ### Request Details
 
-- **User-Agent**: `Sailswift/1.0`
+- **User-Agent**: API requests use `Sailswift/1.0 (Ship of Harkinian Mod Manager)`; download requests deliberately send a Safari User-Agent because GameBanana's CDN throttles unrecognized agents (v1.1.4 fix)
 - **Rate Limiting**: 0.1s delay between page requests
 - **Filtering**: Local fuzzy search on cached data
 
@@ -217,6 +222,7 @@ task.resume()
 - Format: `X.X MB / Y.Y MB`
 - Uses `ByteCountFormatter`
 - Real-time progress via delegate callbacks
+- UI updates throttled to at most every 100 ms, or a 1% progress change, whichever comes first
 
 ### UI
 
@@ -240,7 +246,7 @@ Uses built-in macOS tool:
 
 Requires 7-Zip binary. Detection paths (in order):
 
-1. Bundled in app (`Bundle.main.path(forResource: "7zz")`)
+1. Bundled in app (`Bundle.main.path(forResource: "7zz")`) - probed first, but no 7zz is shipped today; reserved for a future release
 2. `/opt/homebrew/bin/7z` or `7zz` (Homebrew ARM)
 3. `/usr/local/bin/7z` or `7zz` (Homebrew Intel)
 4. `/opt/local/bin/7z` or `7zz` (MacPorts)
@@ -264,11 +270,12 @@ When extraction tools are missing, Sailswift shows an alert with a "Copy Command
 
 ## Security Measures
 
-- **MD5 Checksum Verification** - Downloads verified against GameBanana's MD5 hash
-- **Zip Slip Protection** - Extracted files validated to stay within target directory
+- **MD5 Checksum Verification** - Downloads verified against GameBanana's MD5 hash, streamed in 1 MB chunks via `Utilities/FileChecksum.swift` so multi-GB archives never load into memory
+- **Zip Slip Protection** - Archive listings are validated before extraction via `ArchiveEntryValidator` (`unzip -Z1` for ZIP, `7z l -ba -slt` for 7z/RAR); entries with absolute paths or `..` components abort the extraction before any write. A post-extraction symlink check remains as a second layer
 - **Symlink Attack Prevention** - Symlinks resolved and checked during extraction
 - **URL Path Sanitization** - Item types validated against allowlist before API calls
 - **Folder Name Sanitization** - Allowlist-based character filtering with unicode normalization
+- **Code Signing & Notarization** - Releases are signed with a Developer ID (PBWeb LLC) with hardened runtime, then notarized and stapled by Apple since v1.1.5; Sparkle updates are EdDSA-signed
 
 ---
 
@@ -283,8 +290,18 @@ When extraction tools are missing, Sailswift shows an alert with a "Copy Command
 | `ViewModels/ModManager.swift` | Mod CRUD operations |
 | `Services/GameConfigService.swift` | Config read/write |
 | `Services/FileService.swift` | File system operations |
+| `Services/ArchiveEntryValidator.swift` | Pre-extraction archive path validation |
+| `Services/ModUpdateChecker.swift` | Detects available GameBanana updates for installed mods |
+| `Services/UpdaterService.swift` | Sparkle auto-update wrapper |
 | `Models/Mod.swift` | Mod data model + metadata |
 | `Models/GameBananaMod.swift` | API response models |
+| `Models/ModProfile.swift` | Saved mod profile model |
+| `Models/Modpack.swift` | Shareable `.sailswiftpack` model |
+| `Models/ModDownloadRequest.swift` | URL scheme parsing + item type allowlist |
+| `Utilities/FileChecksum.swift` | Streaming MD5 (1 MB chunks) |
+| `Utilities/Retry.swift` | Generic retry with linear backoff |
+| `Utilities/ArrayDeduplication.swift` | Order-preserving array dedupe |
+| `Utilities/PathConstants.swift` | Canonical file system paths |
 
 ---
 
@@ -321,8 +338,8 @@ Without sandbox disabled, every file operation would require user file selection
 
 ### Implications
 
-- Not distributed via Mac App Store
-- Users must trust the app
+- Not on the Mac App Store
+- Distributed directly, signed with Developer ID and notarized by Apple since v1.1.5
 - Direct file system access
 
 ---
@@ -337,13 +354,67 @@ Without sandbox disabled, every file operation would require user file selection
 | ZIP Extraction | `/usr/bin/ditto` |
 | 7z Extraction | 7-Zip binary |
 | RAR Extraction | 7-Zip + unar fallback |
-| Config Management | JSON encoder/decoder |
+| Config Management | JSONSerialization (in-place key mutation) |
 | File Operations | FileManager + FileService |
 | API Integration | GameBanana API v11 |
+
+**SPM Dependencies:**
+
+- [Sparkle](https://sparkle-project.org/) - Auto-updates
+- [Marquee](https://github.com/SwiftUIKit/Marquee) - Scrolling notification ticker
+- [Pow](https://github.com/EmergeTools/Pow) - Animation effects
+
+---
+
+## Auto-Update System
+
+`UpdaterService` is a singleton wrapper around Sparkle's `SPUStandardUpdaterController`:
+
+- **Appcast**: `https://raw.githubusercontent.com/proverbiallemon/Sailswift/main/appcast.xml`
+- **Signing**: Updates are EdDSA-signed; the public key lives in `Info.plist` (`SUPublicEDKey`)
+- **Schedule**: Automatic checks daily (`SUScheduledCheckInterval` = 86400), toggleable in Settings
+
+---
+
+## Profiles
+
+Profiles are stored in `~/Library/Application Support/Sailswift/profiles.json`. Each profile holds:
+
+- `modInfos` - A dictionary keyed by each mod file's stable relative path (`folder/name.type`), storing enabled state, GameBanana mod ID, GameBanana name, and top-level folder name
+- `loadOrder` - Mod names in priority order
+- Name, UUID, and created/updated timestamps
+
+---
+
+## Modpacks
+
+A `.sailswiftpack` file is JSON containing:
+
+- `mods` - One entry per top-level folder with GameBanana references (mod ID + name) for auto-download
+- `loadOrder` - Mod names in priority order
+- `modStates` - Optional per-file map (stable ID -> enabled state) so folders with multiple mod files keep individual states through export/import
+- Pack name, author, description, and creation date
 
 ---
 
 ## Testing
+
+### Unit Tests
+
+Run the test suite with:
+
+```bash
+xcodebuild test -project Sailswift.xcodeproj -scheme SailswiftTests
+```
+
+Suites:
+
+- `ArchiveEntryValidatorTests` - Archive path validation (traversal, absolute paths)
+- `FileChecksumTests` - Streaming MD5
+- `GameConfigServiceTests` - Config key preservation
+- `LoadOrderDedupeTests` - Load order deduplication
+- `ModDownloadRequestTests` - URL scheme parsing
+- `RetryTests` - Retry with linear backoff
 
 ### Test URL Scheme
 

@@ -25,7 +25,7 @@ The main view shows all mods in your mods directory:
 - **Right-click** a mod and select "Delete"
 - Or select a mod and press **Delete** key
 - Or click the **trash icon** in the action bar
-- Confirmation dialog prevents accidental deletion
+- A confirmation step guards deletion - a dialog for single mods, a red confirmation ticker for batch deletes. You can turn this off in Settings.
 
 ---
 
@@ -38,7 +38,10 @@ The action bar sits at the bottom of the mod list, providing quick access to com
 | Multi-select | ○ / ● | Toggle multi-select mode on/off |
 | Toggle | ⏻ | Enable/disable selected mod/folder |
 | Delete | 🗑 | Delete selected item(s) |
+| Open Mods Folder | 📁 | Reveal the mods directory in Finder |
 | Refresh | ↻ | Reload mod list |
+
+As of v1.1.4, the action bar buttons use custom pixel-art icons.
 
 ### Multi-Select Mode
 
@@ -114,7 +117,7 @@ The `EnabledMods` field stores the order as a pipe-separated list.
 
 ### Method 2: One-Click Install (URL Scheme)
 
-Sailswift registers the `shipofharkinian://` URL scheme for seamless installation from websites.
+Sailswift registers the `shipofharkinian://` URL scheme for seamless installation from websites. Works for all ten GameBanana item types: Mod, Sound, Skin, Texture, Model, Map, Tool, Spray, Gui, and Wip.
 
 **How it works:**
 
@@ -162,7 +165,7 @@ open "shipofharkinian://https//gamebanana.com/mmdl/1513584,Mod,578470"
 
 Progress shows as: `X.X MB / Y.Y MB`
 
-Updates every 64KB for responsive feedback.
+Progress refreshes at most every 100 ms, or whenever it advances by 1%, whichever comes first.
 
 ### Archive Extraction
 
@@ -172,8 +175,72 @@ After download completes:
 |--------|------------|
 | `.zip` | Automatic (uses macOS ditto) |
 | `.7z` | Requires 7-Zip |
+| `.rar` | Uses 7-Zip, falls back to unar for RAR5 |
 
 If 7-Zip is missing, Sailswift prompts to install via Homebrew.
+
+---
+
+## Mod Profiles
+
+Profiles let you save and switch between different mod configurations - one for vanilla-plus, one for a randomizer run, and so on.
+
+**Saving a profile:**
+
+1. Set up your mods the way you want (enabled states and load order)
+2. Save the current state as a named profile
+3. The profile stores every mod file's state individually, plus the load order and GameBanana IDs
+
+**Applying a profile:**
+
+1. Load the profile with one click
+2. Mods are enabled/disabled to match the saved state, and the load order is restored
+3. Mods missing from your library are automatically downloaded from GameBanana - placeholder rows in the mod list show download progress
+4. Right-click a profile to rename or delete it
+
+Profiles are stored in `~/Library/Application Support/Sailswift/profiles.json`.
+
+---
+
+## Sharing Modpacks
+
+Modpacks package your whole setup into a single `.sailswiftpack` file you can send to anyone.
+
+**Exporting:**
+
+1. Choose Export Modpack and give it a name, author, and description
+2. The pack includes every mod folder's GameBanana reference, the load order, and per-file enabled/disabled states
+3. Sailswift warns about folders without GameBanana IDs - those can't be auto-downloaded on the other end
+
+**Importing:**
+
+1. Open a `.sailswiftpack` file
+2. Sailswift downloads the mods from GameBanana (mods you already have are skipped) and applies the saved states, including individual file states within folders
+3. Mods that need manual installation are listed
+4. After a successful import, a ticker notification offers to save the modpack as a profile - click it and choose "Create Profile"
+
+---
+
+## Updating Mods
+
+When an installed mod has a newer version on GameBanana, its folder shows an orange **Update** badge with a shimmer effect.
+
+**To update:**
+
+- **Click the Update badge** directly, or
+- **Right-click** the folder and choose **Update Mod** (the context menu also has "Show in Finder")
+
+Sailswift removes the old mod files from the folder, downloads the latest version, and extracts it in place. Your `.sailswift.json` metadata is refreshed so the badge clears. If an update fails, Sailswift reports the failure and keeps the badge so you can retry.
+
+---
+
+## Notifications
+
+Status messages appear in a scrolling marquee ticker above the mod list instead of popup dialogs.
+
+- **Ticker** - Download completions, updates, and other status messages scroll by automatically
+- **History** - Click the ticker to open a popover with the full notification history; dismiss items individually or "Clear All"
+- **Confirmation ticker** - Batch deletes show a static red ticker; click it to confirm or cancel the deletion
 
 ---
 
@@ -204,9 +271,11 @@ Access via **Cmd+,** or the menu bar.
 
 | Setting | Description |
 |---------|-------------|
-| **Game Path** | Path to your `soh.app` file |
-| **AltAssets** | Enable/disable AltAssets on launch |
-| **Confirm Delete** | Show confirmation before deleting mods |
+| **Game Location** | Path to your `soh.app` file (Browse to set it) |
+| **Mods Folder** | Shows the mods directory path, with quick actions to open it in Finder |
+| **Check for updates automatically** | Let Sparkle check for Sailswift updates daily |
+| **Auto-enable AltAssets when mods are active** | Turn on AltAssets in the SoH config when mods are enabled |
+| **Confirm before deleting mods** | Show a confirmation step before deleting mods |
 
 ---
 
@@ -216,8 +285,8 @@ Access via **Cmd+,** or the menu bar.
 |----------|--------|
 | Cmd+, | Open Settings |
 | Delete | Delete selected mod |
-| Space | Toggle selected mod |
-| Arrow keys | Navigate mod list |
+| Return | Confirm dialog |
+| Esc | Cancel dialog |
 
 ---
 
@@ -225,6 +294,6 @@ Access via **Cmd+,** or the menu bar.
 
 - **Organize with folders** - Create subfolders in the mods directory to group related mods
 - **Load order matters** - Put your most important mods at the end (highest priority)
-- **Use the URL scheme** - Install the [GameBanana integration](https://gamebanana.com/) for one-click downloads
+- **Use the URL scheme** - Install the [GameBanana integration](https://gamebanana.com/tools/21731) for one-click downloads
 - **Use profiles** - Save different mod configurations for different playthroughs
 - **Use multi-select mode** - Toggle it on to select multiple folders without holding Command

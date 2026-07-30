@@ -26,10 +26,12 @@ Sailswift is the actively maintained native Swift version of [Saildeck](https://
 
 - **Mod Profiles** - Save and load different mod configurations with auto-download
 - **Modpack Sharing** - Export/import `.sailswiftpack` files to share with others
-- **Update Checker** - Check installed mods for GameBanana updates
+- **Mod Updates** - Detect available GameBanana updates and install them in place with one click
 - **GameBanana integration** - Browse, search, and download mods directly in-app
 - **One-click install** - `shipofharkinian://` URL scheme for seamless mod installation
 - **Load order management** - Drag-and-drop reordering synced with SoH config
+- **Signed & Notarized** - Developer ID signed and notarized by Apple since v1.1.5; opens with no Gatekeeper warnings
+- **Action Bar & Multi-Select** - Batch toggle, delete, and select without holding Command
 - **Native performance** - Swift and SwiftUI for instant startup
 
 ---
@@ -47,7 +49,7 @@ Sailswift is the actively maintained native Swift version of [Saildeck](https://
 
 1. **[Download the latest release](https://github.com/proverbiallemon/Sailswift/releases)**
 2. Move `Sailswift.app` to your Applications folder
-3. Open Sailswift and set your Ship of Harkinian path in Settings
+3. Open Sailswift and set your Ship of Harkinian path in Settings (Sailswift is signed and notarized as of v1.1.5, so it opens normally on first launch.)
 4. Start managing your mods!
 
 See the **[[Installation]]** page for detailed setup instructions.
